@@ -6,7 +6,8 @@ published by Hayden in 1978 presents the source code to the classic
 early chess program Sargon in Z80 assembly language. This is a project
 to bring the code presented in the book back to life in the modern era.
 
-(By the way: Please also check out [my new Sargon project](https://github.com/billforsternz/zargon).)
+(By the way: Please also check out [my new Sargon project](https://github.com/billforsternz/zargon).
+it is now almost ready to replace this project entirely).
 
 Why would you do that?
 ======================
@@ -37,8 +38,8 @@ However this Sargon project does add some things that haven't been attempted bef
 - A complete PV and a centipawn evaluation! The original code makes no attempt to collect this information and provide it to the user in any way.
 - A window into the minimax and alpha-beta algorithms, [here](https://github.com/billforsternz/retro-sargon/blob/master/sargon-tests-doc-output.txt) demonstrating how they work with runtime ascii art "animation" (sort of).
 - A faithful conversion of the original Z80 code to genuine Z80 mnemonics as a side effect
- [here](https://github.com/billforsternz/retro-sargon/blob/master/stages/sargon-z80.asm). Retro hackers should prefer using
- this version to the extant Sargon code which uses odd non-standard third party mnemonics.
+ [here](https://github.com/billforsternz/retro-sargon/blob/master/stages/sargon-z80.asm). Retro hackers will likely prefer using
+ this version to the extant Sargon code which uses TDL assembler mnemonics.
 
 Importantly all of these extra things are bonuses that do not require any changes to the core Sargon 1978 chess code.
 
@@ -103,10 +104,13 @@ Developers, Developers, Developers
 The Zilog Z80 is a legendary microprocessor and there's a niche internet
 community that celebrates it. One of the nice things about this project
 is that a byproduct of my development pipeline is a version of the original
-assembly language transformed into standard Z80 mnemonics. The orginal
-Sargon Z80 code was somewhat tainted (I think) by a rather puzzling
-decision to use a kind of hybrid 8080 assembly language instead of real
-Z80 assembly language. (More about that later). It's not inconceivable
+assembly language transformed into standard Z80 mnemonics. The original
+Sargon Z80 code used TDL assembler mnemonics. This puzzled me for a long
+time, but I recently learned these were the original Z80 mnemonics, and
+the 'standard' Z80 mnemonics as most Z80 afficionados today know them were
+introduced a year or two later for legal reasons. The TDL mnemonics were
+extended Intel 8080 mnemonics, and Zilog wanted to avoid the possibility
+of legal action. It's not inconceivable
 that there might be someone out there that wants to hack on the
 Z80 code and run it on a Z80 or a Z80 emulator, and if that's the case
 sargon-z80.asm will be of interest to you.
@@ -291,16 +295,18 @@ instructions introduced with the Z80) is required from the parameters to
 the mnemonic, which are organised in a systematic and consistent way.
 
 That's quite a diversion. The point is though, that Sargon 1978 was not
-programmed in Zilog's assembly language. For whatever reason, Sargon's
-programmers decided to use the third party TDL assembler which uses
-Intel's assembler mnemonics and supports the Z80 extensions with
-invented arcane Intel style mnemonics. In the rear vision mirror from
-2020 this was a disappointing decision, to say the least. Never mind, it
+programmed in Zilog's assembly language. Sargon's programmers decided
+to use the TDL assembler which uses Intel assembler mnemonics and
+supports the Z80 extensions with new Intel style mnemonics. My original
+understanding of this (in earlier versions of this README) was quite
+flawed. I did not realise that the TDL assembler was the *original* Z80
+assembler and given that Sargon was a very early Z80 project, it's
+unsurprising that the Spracklens used it. Never mind, it
 turned out not to be too much of a road block. After all the Intel style
 assembler is harder for the programmer but easier on the source code
 translator because there's a unique mnemonic for every instruction. So
-it wasn't hard to convert the original code into a more forward looking
-version.
+it wasn't hard to convert the original TDL code into standard Z80
+assembly.
 
 In fact as the name implies, convert-8080-to-z80-or-x86 can do two types
 of conversion, It can convert to standard Z80 mnemonics, or translate to
@@ -485,6 +491,15 @@ process.
 
 Acknowledgment of Original Authorship
 =====================================
+
+I am very happy to report that on 17th December 2026 I received written
+permission from Kathleen and Dan Spracklen to reproduce their Sargon
+code in my projects.
+
+When I first started work on Sargon I tried and failed to make contact with
+the Spracklens to ask for permission. Thanks to John Calhoun for helping make
+contact now. The following paragraph was my original statement on program ownership,
+before I received permission from the Spracklens;
 
 I acknowledge the ownership of legendary programmers Dan and Kathe
 Spracklen. When I started on the project I added that if they contact me
